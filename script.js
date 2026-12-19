@@ -1,5 +1,5 @@
 
-// Theme Button
+ // Theme Button
 let themeBtn = document.getElementById("themeBtn");
 
 // Load Saved Theme
@@ -33,19 +33,35 @@ function showSection(sectionId) {
         return;
     }
 
+    // Hide all other sections
     sections.forEach(function (section) {
         section.classList.remove("active-page");
     });
 
+    // Show selected section
     target.classList.add("active-page");
 
+    // Active Navbar Highlight
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+        link.classList.remove("active-link");
+    });
+
+    const activeLink = document.querySelector(
+        `.nav-links a[href="#${sectionId}"]`
+    );
+
+    if (activeLink) {
+        activeLink.classList.add("active-link");
+    }
+
+    // Scroll to top
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
 }
 
-// Handle Navbar and internal links
+// Handle Navbar and Internal Links
 document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     link.addEventListener("click", function (event) {
         const sectionId = link.getAttribute("href").substring(1);
@@ -65,6 +81,6 @@ window.addEventListener("popstate", function () {
     showSection(location.hash.substring(1) || "home");
 });
 
-// Open correct section on page load
+// Open Correct Section on Page Load
 const initialSection = location.hash.substring(1) || "home";
 showSection(initialSection);
