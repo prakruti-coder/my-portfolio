@@ -500,3 +500,7 @@ body.dark-mode .education-card {
     background: #1e293b;
     border-color: #3b4558;
 }
+/* Single Page Navigation */
+body > section:not(.active-page) {
+    display: none !important;
+}
